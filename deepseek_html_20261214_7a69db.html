@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESL Writing &amp; Grammar — Simple Past vs Past Progressive</title>
+<style>
+  :root{
+    --forest:#4a5d23; --forest-dark:#2f3d14; --terracotta:#c1502e; --terracotta-dark:#8a3719;
+    --cream:#f5f1e8; --cream-dark:#e8dfc9; --gold:#d4a574; --gold-dark:#a67c4a;
+    --green-ok:#2d6a4f; --red-bad:#9d2b1f; --ink:#2b2b2b; --muted:#7a7566;
+    --card:#fdfcf8; --shadow:0 8px 24px rgba(74,93,35,0.15);
+    --radius:16px;
+    font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--cream);color:var(--ink);}
+  body{min-height:100vh;}
+  header.topbar{background:linear-gradient(135deg,var(--forest-dark) 0%, var(--forest) 100%);color:#fff;padding:16px 18px 12px;position:sticky;top:0;z-index:50;box-shadow:0 4px 18px rgba(0,0,0,.3);}
+  .topbar-inner{max-width:1150px;margin:0 auto;}
+  .badge{display:inline-block;background:var(--terracotta);color:#fff;font-size:11px;font-weight:700;letter-spacing:1px;padding:5px 12px;border-radius:20px;text-transform:uppercase;margin-bottom:8px;}
+  header.topbar h1{margin:0 0 4px;font-size:clamp(18px,3.6vw,26px);}
+  header.topbar p{margin:0 0 12px;color:#d4c9a8;font-size:13px;}
+  nav.phasenav{display:flex;gap:6px;flex-wrap:wrap;}
+  nav.phasenav button{flex:1 1 100px;background:rgba(255,255,255,0.08);border:1px solid rgba(212,165,116,0.3);color:#e8dfc9;padding:8px 6px;border-radius:10px;font-size:10.5px;font-weight:600;cursor:pointer;transition:.2s;text-align:center;}
+  nav.phasenav button .num{display:block;font-size:9px;font-weight:800;color:var(--gold);letter-spacing:1px;margin-bottom:2px;}
+  nav.phasenav button.active{background:var(--terracotta);border-color:var(--terracotta);color:#fff;}
+  nav.phasenav button:hover:not(.active){background:rgba(212,165,116,0.2);}
+  .progress-outer{height:6px;background:rgba(212,165,116,0.25);border-radius:6px;margin-top:10px;overflow:hidden;}
+  .progress-inner{height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--terracotta));transition:width .4s ease;}
+  main{max-width:1150px;margin:0 auto;padding:26px 18px 70px;}
+  .phase{display:none;animation:fadeIn .4s ease;}
+  .phase.active{display:block;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+  .phase-title{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+  .phase-title .bar{width:5px;height:26px;background:var(--terracotta);border-radius:3px;}
+  .phase-title h2{margin:0;font-size:clamp(19px,3.2vw,25px);color:var(--forest-dark);}
+  .phase-sub{color:var(--muted);margin:0 0 22px;font-size:14.5px;max-width:780px;}
+
+  .word-dots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px;max-height:200px;overflow-y:auto;padding:4px;}
+  .word-dot{width:32px;height:32px;border-radius:50%;background:var(--cream-dark);color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;cursor:pointer;border:2px solid transparent;flex-shrink:0;}
+  .word-dot.active{background:var(--terracotta);color:#fff;border-color:var(--terracotta);}
+  .stepper-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:30px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;max-width:680px;margin:0 auto;border:1px solid var(--cream-dark);}
+  .step-tags{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;justify-content:center;}
+  .step-tag{padding:5px 12px;border-radius:20px;font-size:11px;font-weight:800;letter-spacing:.5px;background:var(--cream);color:var(--muted);}
+  .step-tag.on{background:var(--forest);color:#fff;}
+  .stepper-image{width:260px;height:260px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#f0ebe0,#e8dfc9);border-radius:20px;margin-bottom:18px;overflow:hidden;box-shadow:0 4px 12px rgba(74,93,35,0.12);border:1px solid var(--cream-dark);}
+  .stepper-image svg{width:100%;height:100%;}
+  .stepper-text{font-size:clamp(16px,3vw,24px);font-weight:800;color:var(--forest-dark);margin-bottom:6px;min-height:36px;}
+  .stepper-hint{font-size:11.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:16px;}
+  .stepper-controls{display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap;justify-content:center;}
+  .nav-btn{background:var(--forest);color:#fff;border:none;padding:10px 18px;border-radius:10px;font-weight:700;cursor:pointer;font-size:13px;transition:.15s;}
+  .nav-btn:hover{background:var(--terracotta);}
+  .nav-btn.ghost{background:var(--cream);color:var(--forest-dark);}
+  .nav-btn.ghost:hover{background:var(--cream-dark);}
+  .nav-btn:disabled{opacity:.35;cursor:not-allowed;}
+  .speak-btn{background:var(--terracotta);border:none;color:#fff;width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:17px;flex-shrink:0;transition:.15s;}
+  .speak-btn:hover{background:var(--forest);}
+  .mic-btn{width:56px;height:56px;border-radius:50%;background:var(--terracotta);color:#fff;border:none;font-size:24px;cursor:pointer;box-shadow:0 6px 18px rgba(193,80,46,.35);transition:.15s;}
+  .mic-btn:hover{transform:scale(1.06);}
+  .mic-btn.listening{animation:pulseMic 1s infinite;background:var(--terracotta-dark);}
+  .mic-btn.small{width:44px;height:44px;font-size:18px;box-shadow:0 4px 12px rgba(193,80,46,.3);}
+  @keyframes pulseMic{0%{box-shadow:0 0 0 0 rgba(193,80,46,.6);}70%{box-shadow:0 0 0 20px rgba(193,80,46,0);}100%{box-shadow:0 0 0 0 rgba(193,80,46,0);}}
+  .sp-transcript{min-height:24px;font-size:13px;color:var(--muted);font-style:italic;margin:8px 0;}
+  .sp-feedback{font-weight:800;font-size:14px;min-height:22px;}
+  .sp-feedback.ok{color:var(--green-ok);}
+  .sp-feedback.bad{color:var(--red-bad);}
+
+  .fb-progress{height:10px;background:var(--cream-dark);border-radius:8px;overflow:hidden;margin-bottom:22px;}
+  .fb-progress-inner{height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--green-ok));transition:.4s;}
+  .match-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0;}
+  .match-item{background:#faf7f0;border:2px solid var(--cream-dark);border-radius:12px;padding:14px 12px;cursor:pointer;transition:.15s;font-weight:600;font-size:13px;text-align:center;min-height:50px;display:flex;align-items:center;justify-content:center;line-height:1.35;}
+  .match-item:hover{border-color:var(--terracotta);}
+  .match-item.selected{background:var(--terracotta);color:#fff;border-color:var(--terracotta);}
+  .match-item.matched{background:#e8f5ee;border-color:var(--green-ok);color:#1c5a3a;cursor:default;}
+  .match-item.wrong-match{background:#f8e5e0;border-color:var(--red-bad);color:#8a2318;animation:shake .3s ease;}
+  .match-item.def-item{font-size:12px;font-weight:500;text-align:left;justify-content:flex-start;}
+  .match-pair-status{font-weight:700;font-size:14px;min-height:24px;margin-top:12px;text-align:center;}
+
+  .fb-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px;max-width:820px;margin:0 auto;border:1px solid var(--cream-dark);}
+  .fb-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:6px;}
+  .fb-num{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.5px;}
+  .fb-score{font-size:13px;font-weight:800;color:var(--green-ok);}
+  .casual-box{background:var(--cream);border-left:4px solid var(--gold);border-radius:10px;padding:14px 16px;font-size:14px;font-weight:700;color:var(--forest-dark);line-height:1.55;margin-bottom:18px;}
+  .casual-box .cb-tag{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:var(--gold-dark);font-weight:800;margin-bottom:6px;}
+  .casual-box .cb-tag.red{color:var(--terracotta-dark);}
+  .fb-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;}
+  .fb-choices.long{grid-template-columns:1fr;}
+  .fb-choice{background:#faf7f0;border:2px solid var(--cream-dark);border-radius:12px;padding:12px 14px;font-weight:700;font-size:13px;cursor:pointer;text-align:center;transition:.15s;line-height:1.45;}
+  .fb-choices.long .fb-choice{text-align:left;}
+  .fb-choice:hover{border-color:var(--terracotta);}
+  .fb-choice.correct{background:#e8f5ee;border-color:var(--green-ok);color:#1c5a3a;animation:pop .3s ease;}
+  .fb-choice.wrong{background:#f8e5e0;border-color:var(--red-bad);color:#8a2318;animation:shake .3s ease;}
+  .fb-feedback{margin-top:16px;font-weight:700;font-size:14px;min-height:20px;}
+  .fb-feedback.ok{color:var(--green-ok);}
+  .fb-feedback.bad{color:var(--red-bad);}
+  @keyframes pop{0%{transform:scale(1);}50%{transform:scale(1.06);}100%{transform:scale(1);}}
+  @keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-8px);}75%{transform:translateX(8px);}}
+  .summary-card{text-align:center;}
+  .summary-card h3{margin:0 0 6px;font-size:23px;}
+  .summary-card .score-big{font-size:52px;font-weight:900;color:var(--terracotta);margin:8px 0;}
+  .summary-card .score-sub{color:var(--muted);font-size:14px;margin-bottom:18px;}
+  .summary-card.pass h3{color:var(--green-ok);}
+  .summary-card.fail h3{color:var(--red-bad);}
+
+  .listen-panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px 22px;text-align:center;max-width:820px;margin:0 auto;border:1px solid var(--cream-dark);}
+  .listen-count{color:var(--muted);font-size:13px;margin-bottom:6px;font-weight:600;}
+  .listen-question{background:var(--cream);border-radius:12px;padding:16px 20px;margin:0 auto 18px;max-width:640px;font-size:16px;font-weight:800;color:var(--forest-dark);text-align:center;line-height:1.4;}
+  .listen-options{display:grid;grid-template-columns:1fr;gap:10px;margin-top:6px;}
+  .listen-opt{background:#faf7f0;border:2px solid var(--cream-dark);border-radius:14px;padding:14px 18px;cursor:pointer;transition:.15s;display:flex;align-items:center;gap:12px;font-weight:600;font-size:14px;text-align:left;line-height:1.4;}
+  .listen-opt:hover{border-color:var(--terracotta);background:#f5ede0;}
+  .listen-opt .lo-letter{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;background:var(--forest);color:#fff;border-radius:50%;font-weight:800;font-size:13px;flex-shrink:0;}
+  .listen-opt.correct{background:#e8f5ee;border-color:var(--green-ok);animation:pop .3s ease;}
+  .listen-opt.correct .lo-letter{background:var(--green-ok);}
+  .listen-opt.wrong{background:#f8e5e0;border-color:var(--red-bad);animation:shake .3s ease;}
+  .listen-opt.wrong .lo-letter{background:var(--red-bad);}
+  .listen-footer{margin-top:22px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;}
+  .score-pill{display:inline-flex;gap:10px;align-items:center;background:var(--cream);padding:8px 18px;border-radius:20px;font-weight:700;font-size:13px;color:var(--forest-dark);}
+  .big-speak{width:90px;height:90px;border-radius:50%;background:var(--forest);color:#fff;border:none;font-size:36px;cursor:pointer;box-shadow:0 6px 18px rgba(74,93,35,.35);transition:.15s;margin:6px 0 18px;}
+  .big-speak:hover{transform:scale(1.06);background:var(--terracotta);}
+  .big-speak.pulsing{animation:pulse 1s infinite;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(193,80,46,.5);}70%{box-shadow:0 0 0 18px rgba(193,80,46,0);}100%{box-shadow:0 0 0 0 rgba(193,80,46,0);}}
+
+  .order-prompt{background:var(--cream);border-left:4px solid var(--terracotta);border-radius:10px;padding:14px 16px;font-size:13.5px;font-weight:600;color:var(--forest-dark);line-height:1.55;margin-bottom:18px;}
+  .order-prompt .op-tag{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:var(--terracotta-dark);font-weight:800;margin-bottom:6px;}
+  .order-slots{display:flex;flex-direction:column;gap:10px;margin-bottom:18px;}
+  .order-slot{background:#faf7f0;border:2px dashed var(--cream-dark);border-radius:12px;padding:13px 14px;min-height:54px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--muted);transition:.2s;}
+  .order-slot .slot-num{width:24px;height:24px;border-radius:50%;background:var(--cream-dark);color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;}
+  .order-slot.filled{background:#e8f5ee;border:2px solid var(--green-ok);color:#1c5a3a;}
+  .order-slot.filled .slot-num{background:var(--green-ok);color:#fff;}
+  .order-pool{display:flex;flex-direction:column;gap:8px;}
+  .order-chip{background:#faf7f0;border:2px solid var(--cream-dark);border-radius:12px;padding:12px 14px;font-size:13px;font-weight:600;cursor:pointer;text-align:left;transition:.15s;line-height:1.45;}
+  .order-chip:hover{border-color:var(--terracotta);background:#f5ede0;}
+  .order-chip.used{display:none;}
+  .order-chip.wrong{animation:shake .35s ease;border-color:var(--red-bad);background:#f8e5e0;}
+  .order-status{margin-top:16px;font-weight:800;font-size:14px;min-height:22px;}
+
+  .comp-panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px;max-width:880px;margin:0 auto;border:1px solid var(--cream-dark);}
+  .comp-prompt{background:var(--cream);border-left:5px solid var(--terracotta);border-radius:10px;padding:16px 18px;margin-bottom:16px;font-size:14px;line-height:1.6;color:var(--forest-dark);font-weight:700;}
+  .comp-prompt .p-tag{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:var(--terracotta-dark);font-weight:800;margin-bottom:6px;}
+  .comp-tasklist{list-style:none;padding:0;margin:0 0 18px;display:flex;flex-direction:column;gap:7px;}
+  .comp-tasklist li{font-size:13px;font-weight:600;color:var(--forest-dark);display:flex;gap:8px;align-items:flex-start;line-height:1.45;}
+  .comp-tasklist li::before{content:'▹';color:var(--terracotta);font-weight:900;flex-shrink:0;}
+  textarea.comp-textarea{width:100%;min-height:200px;border:2px solid var(--cream-dark);border-radius:12px;padding:14px 16px;font-family:inherit;font-size:14px;line-height:1.65;resize:vertical;background:#faf7f0;color:var(--ink);outline:none;transition:.15s;}
+  textarea.comp-textarea:focus{border-color:var(--terracotta);background:#fff;}
+  .comp-meta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0 18px;font-size:12.5px;font-weight:800;color:var(--muted);}
+  .comp-meta .wc-ok{color:var(--green-ok);}
+  .comp-meta .wc-bad{color:var(--red-bad);}
+  .comp-checks{display:grid;gap:8px;margin:18px 0;}
+  .check-item{display:flex;gap:10px;align-items:flex-start;background:#faf7f0;border:2px solid var(--cream-dark);border-radius:10px;padding:10px 14px;font-size:13px;font-weight:600;color:var(--muted);line-height:1.4;}
+  .check-item.ok{border-color:var(--green-ok);background:#e8f5ee;color:#1c5a3a;}
+  .check-item.no{border-color:#e8c5bd;background:#fdf5f3;color:#8a2318;}
+  .check-item .ci-icon{font-weight:900;flex-shrink:0;}
+  .model-answer{display:none;background:var(--cream);border-left:5px solid var(--gold);border-radius:10px;padding:16px 18px;margin-top:16px;font-size:13.5px;line-height:1.7;color:var(--ink);}
+  .model-answer.show{display:block;}
+  .model-answer .ma-tag{font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:var(--gold-dark);font-weight:800;display:block;margin-bottom:8px;}
+
+  .final-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:36px 24px;border:1px solid var(--cream-dark);text-align:center;}
+  .final-card h3{font-size:24px;color:var(--forest-dark);margin:0 0 4px;}
+  .final-score-big{font-size:64px;font-weight:900;color:var(--terracotta);margin-bottom:4px;}
+  .final-score-sub{color:var(--muted);font-size:13px;margin-bottom:24px;}
+  .final-breakdown{display:flex;flex-direction:column;gap:12px;text-align:left;margin-bottom:22px;}
+  .fb-row{display:flex;align-items:center;gap:12px;}
+  .fb-row .fb-label{width:160px;font-size:13px;font-weight:700;color:var(--ink);flex-shrink:0;}
+  .fb-row .fb-bar-outer{flex:1;height:10px;background:var(--cream-dark);border-radius:6px;overflow:hidden;}
+  .fb-row .fb-bar-inner{height:100%;background:linear-gradient(90deg,var(--gold),var(--green-ok));border-radius:6px;}
+  .fb-row .fb-val{width:52px;text-align:right;font-size:12.5px;font-weight:800;color:var(--muted);}
+  .final-message{background:var(--cream);border-left:5px solid var(--terracotta);border-radius:10px;padding:16px;margin:20px 0;text-align:left;font-size:14px;color:var(--forest-dark);font-weight:600;line-height:1.55;}
+  .final-message.pass{background:#e8f5ee;border-color:var(--green-ok);}
+  .final-message.fail{background:#f8e5e0;border-color:var(--red-bad);}
+  .restart-btn{background:var(--gold);border:none;color:var(--forest-dark);padding:13px 28px;border-radius:10px;font-weight:800;cursor:pointer;font-size:14.5px;margin-top:10px;}
+
+  footer.bottom{text-align:center;color:var(--muted);font-size:12px;padding:20px;}
+  footer.bottom span{color:var(--terracotta);font-weight:700;}
+
+  @media(max-width:700px){
+    .match-grid{grid-template-columns:1fr;}
+    nav.phasenav{gap:5px;}
+    nav.phasenav button{font-size:9.5px;padding:7px 4px;}
+    .fb-choices{grid-template-columns:1fr;}
+    .final-breakdown .fb-row{flex-wrap:wrap;}
+    .fb-row .fb-label{width:100%;}
+    .word-dots{max-height:150px;}
+    .stepper-image{width:200px;height:200px;}
+    .comp-panel{padding:20px 16px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <span class="badge">ESL Writing · Grammar · Listening</span>
+    <h1>Simple Past vs Past Progressive</h1>
+    <p>Narrative writing · Audio practice · Paragraph building · Writing task · 80% to pass</p>
+    <nav class="phasenav" id="phaseNav">
+      <button class="phase-btn active" data-phase="1"><span class="num">SECTION 1</span>Core Words</button>
+      <button class="phase-btn" data-phase="2"><span class="num">SECTION 2</span>Match</button>
+      <button class="phase-btn" data-phase="3"><span class="num">SECTION 3</span>Tense Choice</button>
+      <button class="phase-btn" data-phase="4"><span class="num">SECTION 4</span>Listen &amp; Choose</button>
+      <button class="phase-btn" data-phase="5"><span class="num">SECTION 5</span>Fill Blank</button>
+      <button class="phase-btn" data-phase="6"><span class="num">SECTION 6</span>Story Builder</button>
+      <button class="phase-btn" data-phase="7"><span class="num">SECTION 7</span>Writing Task</button>
+      <button class="phase-btn" data-phase="8"><span class="num">SECTION 8</span>Final Note</button>
+    </nav>
+    <div class="progress-outer"><div class="progress-inner" id="topProgress"></div></div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ================= PHASE 1 ================= -->
+  <section class="phase active" id="phase1">
+    <div class="phase-title"><span class="bar"></span><h2>Core Words — Past Tense &amp; Narrative</h2></div>
+    <p class="phase-sub">20 key words and expressions: verbs, time markers and connectors used to tell stories in the past. Study the word, its structure and a full sentence, then repeat it with the microphone.</p>
+    <div class="word-dots" id="wordDots"></div>
+    <div class="stepper-card">
+      <div class="step-tags">
+        <div class="step-tag" id="tag1">1 · Word</div>
+        <div class="step-tag" id="tag2">2 · Structure</div>
+        <div class="step-tag" id="tag3">3 · Sentence</div>
+      </div>
+      <div class="stepper-image" id="stepImage"></div>
+      <div class="stepper-hint" id="stepHint">STEP 1 — LEARN THE WORD</div>
+      <div class="stepper-text" id="stepText"></div>
+      <div class="stepper-controls">
+        <button class="nav-btn ghost" id="prevStepBtn">← Back</button>
+        <button class="speak-btn" id="stepSpeakBtn">🔊</button>
+        <button class="mic-btn small" id="stepMicBtn">🎙️</button>
+        <button class="nav-btn" id="nextStepBtn">Next →</button>
+      </div>
+      <div class="sp-transcript" id="stepTranscript">&nbsp;</div>
+      <div class="sp-feedback" id="stepFeedback">&nbsp;</div>
+      <div style="margin-top:14px;font-size:13px;font-weight:600;color:var(--muted);">
+        ✅ Correct: <span id="wordCorrect">0</span> &nbsp;|&nbsp; ❌ Mistakes: <span id="wordWrong">0</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PHASE 2 ================= -->
+  <section class="phase" id="phase2">
+    <div class="phase-title"><span class="bar"></span><h2>Match the Pair — Base Verb ↔ Past Simple</h2></div>
+    <p class="phase-sub">Match each base verb with its correct past simple form. These irregular verbs are essential for narrative writing.</p>
+    <div class="fb-progress"><div class="fb-progress-inner" id="matchProgress"></div></div>
+    <div id="matchArea"></div>
+  </section>
+
+  <!-- ================= PHASE 3 ================= -->
+  <section class="phase" id="phase3">
+    <div class="phase-title"><span class="bar"></span><h2>Tense Choice — Simple Past or Past Progressive?</h2></div>
+    <p class="phase-sub">Read each sentence and choose the correct verb form. After answering, you will see a short explanation.</p>
+    <div class="fb-progress"><div class="fb-progress-inner" id="tcProgress"></div></div>
+    <div id="tcArea"></div>
+  </section>
+
+  <!-- ================= PHASE 4 ================= -->
+  <section class="phase" id="phase4">
+    <div class="phase-title"><span class="bar"></span><h2>Listen &amp; Choose — What Did You Hear?</h2></div>
+    <p class="phase-sub">Listen to the audio sentence and choose the written sentence that matches it exactly. Pay attention to the verb tense.</p>
+    <div class="listen-panel" id="listenChoosePanel"></div>
+  </section>
+
+  <!-- ================= PHASE 5 ================= -->
+  <section class="phase" id="phase5">
+    <div class="phase-title"><span class="bar"></span><h2>Fill the Blank — Choose the Correct Form</h2></div>
+    <p class="phase-sub">Read each sentence and choose the correct verb form (simple past or past progressive).</p>
+    <div class="fb-progress"><div class="fb-progress-inner" id="fbProgress"></div></div>
+    <div id="fbArea"></div>
+  </section>
+
+  <!-- ================= PHASE 6 ================= -->
+  <section class="phase" id="phase6">
+    <div class="phase-title"><span class="bar"></span><h2>Story Builder — Put the Story in Order</h2></div>
+    <p class="phase-sub">Click the sentences in the correct order to build a coherent past narrative. A wrong click costs you the perfect score for that task.</p>
+    <div id="paraArea"></div>
+  </section>
+
+  <!-- ================= PHASE 7 ================= -->
+  <section class="phase" id="phase7">
+    <div class="phase-title"><span class="bar"></span><h2>Writing Task — Tell a Short Story</h2></div>
+    <p class="phase-sub">Write a short narrative paragraph using both simple past and past progressive. Then run the automatic check and compare with the model answer.</p>
+    <div id="compArea"></div>
+  </section>
+
+  <!-- ================= PHASE 8 ================= -->
+  <section class="phase" id="phase8">
+    <div class="phase-title"><span class="bar"></span><h2>Final Note — Final Score</h2></div>
+    <p class="phase-sub">Your overall result for this unit. Minimum 80% to pass.</p>
+    <div class="final-wrap" id="finalArea"></div>
+  </section>
+
+</main>
+
+<footer class="bottom">✍️ ESL Writing &amp; Grammar · <span>Simple Past vs Past Progressive</span></footer>
+
+<script>
+/* ============================================================
+   ICONS (emoji based for simplicity)
+   ============================================================ */
+const ICONS = {
+  verb: '🏃',
+  time: '🕒',
+  connector: '🔗',
+  past: '⏪',
+  progressive: '⏳'
+};
+
+/* ============================================================
+   CORE WORDS — 20 items
+   ============================================================ */
+const CORE_WORDS = [
+  { word:'went', icon:'verb', structure:'go → went (past simple)', sentence:'She went to the store yesterday.' },
+  { word:'was cooking', icon:'verb', structure:'was/were + verb-ing (past progressive)', sentence:'I was cooking when the phone rang.' },
+  { word:'while', icon:'connector', structure:'While + past progressive, past simple', sentence:'While I was reading, the lights went out.' },
+  { word:'when', icon:'connector', structure:'When + past simple, past progressive', sentence:'When she arrived, we were having dinner.' },
+  { word:'suddenly', icon:'time', structure:'Suddenly + past simple', sentence:'Suddenly, someone knocked on the door.' },
+  { word:'meanwhile', icon:'connector', structure:'Meanwhile, + past progressive', sentence:'Meanwhile, the children were playing outside.' },
+  { word:'yesterday', icon:'time', structure:'past simple + yesterday', sentence:'We visited the museum yesterday.' },
+  { word:'last night', icon:'time', structure:'past simple + last night', sentence:'He watched a movie last night.' },
+  { word:'at 8 pm', icon:'time', structure:'past progressive at a specific time', sentence:'At 8 pm, I was studying.' },
+  { word:'cooked', icon:'verb', structure:'regular verb + -ed', sentence:'She cooked dinner for her family.' },
+  { word:'arrived', icon:'verb', structure:'regular verb + -ed', sentence:'They arrived at the airport early.' },
+  { word:'saw', icon:'verb', structure:'see → saw', sentence:'I saw a beautiful bird in the garden.' },
+  { word:'was waiting', icon:'verb', structure:'was/were + verb-ing', sentence:'He was waiting for the bus when it started to rain.' },
+  { word:'ran', icon:'verb', structure:'run → ran', sentence:'The dog ran across the park.' },
+  { word:'bought', icon:'verb', structure:'buy → bought', sentence:'She bought a new dress last week.' },
+  { word:'took', icon:'verb', structure:'take → took', sentence:'We took a lot of photos on our trip.' },
+  { word:'wrote', icon:'verb', structure:'write → wrote', sentence:'He wrote a letter to his friend.' },
+  { word:'was raining', icon:'verb', structure:'was/were + verb-ing', sentence:'It was raining when we left the house.' },
+  { word:'knocked', icon:'verb', structure:'regular verb + -ed', sentence:'Someone knocked on the door.' },
+  { word:'were playing', icon:'verb', structure:'was/were + verb-ing', sentence:'The children were playing in the garden.' }
+];
+
+/* ============================================================
+   MATCH PAIRS — base verb to past simple
+   ============================================================ */
+const MATCH_PAIRS = [
+  { word:'go', definition:"past simple of 'go'" },
+  { word:'see', definition:"past simple of 'see'" },
+  { word:'eat', definition:"past simple of 'eat'" },
+  { word:'buy', definition:"past simple of 'buy'" },
+  { word:'take', definition:"past simple of 'take'" },
+  { word:'write', definition:"past simple of 'write'" },
+  { word:'run', definition:"past simple of 'run'" },
+  { word:'swim', definition:"past simple of 'swim'" },
+  { word:'sing', definition:"past simple of 'sing'" },
+  { word:'drink', definition:"past simple of 'drink'" },
+  { word:'give', definition:"past simple of 'give'" },
+  { word:'know', definition:"past simple of 'know'" }
+];
+// Correct past forms for matching logic
+const PAST_FORMS = {
+  'go':'went', 'see':'saw', 'eat':'ate', 'buy':'bought', 'take':'took',
+  'write':'wrote', 'run':'ran', 'swim':'swam', 'sing':'sang', 'drink':'drank',
+  'give':'gave', 'know':'knew'
+};
+// We'll use definition as the past form text for matching
+MATCH_PAIRS.forEach(p => { p.definition = PAST_FORMS[p.word]; });
+
+/* ============================================================
+   TENSE CHOICE — Section 3
+   ============================================================ */
+const TENSE_CHOICE = [
+  { sentence:'She ___ dinner when the phone rang.', options:['cooked','was cooking'], answer:'was cooking', explanation:"Past progressive 'was cooking' shows the action in progress; 'rang' is the interrupting simple past action." },
+  { sentence:'I ___ my keys yesterday.', options:['lost','was losing'], answer:'lost', explanation:"'Yesterday' signals a completed action in the past → simple past." },
+  { sentence:'While I ___ TV, my sister called.', options:['watched','was watching'], answer:'was watching', explanation:"'While' introduces a background action in progress → past progressive." },
+  { sentence:'They ___ to the beach last weekend.', options:['went','were going'], answer:'went', explanation:"'Last weekend' indicates a completed past event → simple past." },
+  { sentence:'At 9 pm, he ___ his homework.', options:['did','was doing'], answer:'was doing', explanation:"'At 9 pm' specifies a point in time when an action was in progress → past progressive." },
+  { sentence:'We ___ a great movie last night.', options:['saw','were seeing'], answer:'saw', explanation:"'Last night' shows a completed action → simple past." },
+  { sentence:'The children ___ outside when it started to rain.', options:['played','were playing'], answer:'were playing', explanation:"The action in progress ('were playing') is interrupted by 'started' → past progressive." },
+  { sentence:'She ___ a new dress last week.', options:['bought','was buying'], answer:'bought', explanation:"'Last week' indicates a completed action → simple past." },
+  { sentence:'He ___ for the bus when I saw him.', options:['waited','was waiting'], answer:'was waiting', explanation:"The action in progress ('was waiting') is interrupted by 'saw' → past progressive." },
+  { sentence:'Suddenly, someone ___ on the door.', options:['knocked','was knocking'], answer:'knocked', explanation:"'Suddenly' introduces a short, completed action → simple past." }
+];
+
+/* ============================================================
+   LISTEN & CHOOSE — Section 4
+   ============================================================ */
+const LISTEN_CHOOSE = [
+  {
+    audio:'She was cooking dinner when the phone rang.',
+    options: [
+      'She cooked dinner when the phone rang.',
+      'She was cooking dinner when the phone rang.',
+      'She cooks dinner when the phone rings.',
+      'She was cooking dinner when the phone was ringing.'
+    ],
+    correct: 'She was cooking dinner when the phone rang.'
+  },
+  {
+    audio:'I lost my keys yesterday.',
+    options: [
+      'I was losing my keys yesterday.',
+      'I lose my keys yesterday.',
+      'I lost my keys yesterday.',
+      'I was lost my keys yesterday.'
+    ],
+    correct: 'I lost my keys yesterday.'
+  },
+  {
+    audio:'While I was watching TV, my sister called.',
+    options: [
+      'While I watched TV, my sister called.',
+      'While I was watching TV, my sister was calling.',
+      'While I was watching TV, my sister called.',
+      'While I watch TV, my sister called.'
+    ],
+    correct: 'While I was watching TV, my sister called.'
+  },
+  {
+    audio:'They went to the beach last weekend.',
+    options: [
+      'They were going to the beach last weekend.',
+      'They go to the beach last weekend.',
+      'They went to the beach last weekend.',
+      'They was going to the beach last weekend.'
+    ],
+    correct: 'They went to the beach last weekend.'
+  },
+  {
+    audio:'At 9 pm, he was doing his homework.',
+    options: [
+      'At 9 pm, he did his homework.',
+      'At 9 pm, he was doing his homework.',
+      'At 9 pm, he does his homework.',
+      'At 9 pm, he was did his homework.'
+    ],
+    correct: 'At 9 pm, he was doing his homework.'
+  },
+  {
+    audio:'The children were playing outside when it started to rain.',
+    options: [
+      'The children played outside when it started to rain.',
+      'The children were playing outside when it was starting to rain.',
+      'The children were playing outside when it started to rain.',
+      'The children play outside when it started to rain.'
+    ],
+    correct: 'The children were playing outside when it started to rain.'
+  },
+  {
+    audio:'He was waiting for the bus when I saw him.',
+    options: [
+      'He waited for the bus when I saw him.',
+      'He was waiting for the bus when I was seeing him.',
+      'He was waiting for the bus when I saw him.',
+      'He waits for the bus when I saw him.'
+    ],
+    correct: 'He was waiting for the bus when I saw him.'
+  },
+  {
+    audio:'Suddenly, someone knocked on the door.',
+    options: [
+      'Suddenly, someone was knocking on the door.',
+      'Suddenly, someone knocks on the door.',
+      'Suddenly, someone knocked on the door.',
+      'Suddenly, someone was knocked on the door.'
+    ],
+    correct: 'Suddenly, someone knocked on the door.'
+  }
+];
+
+/* ============================================================
+   FILL THE BLANK — Section 5
+   ============================================================ */
+const FILL_BLANK = [
+  { sentence:'While I ___ (read), the lights went out.', options:['read','was reading','am reading','reads'], answer:'was reading' },
+  { sentence:'She ___ (cook) dinner when the phone rang.', options:['cooked','was cooking','cooks','is cooking'], answer:'was cooking' },
+  { sentence:'They ___ (go) to the beach last weekend.', options:['went','were going','go','are going'], answer:'went' },
+  { sentence:'At 9 pm, he ___ (do) his homework.', options:['did','was doing','does','is doing'], answer:'was doing' },
+  { sentence:'We ___ (see) a great movie last night.', options:['saw','were seeing','see','are seeing'], answer:'saw' },
+  { sentence:'The children ___ (play) outside when it started to rain.', options:['played','were playing','play','are playing'], answer:'were playing' },
+  { sentence:'She ___ (buy) a new dress last week.', options:['bought','was buying','buys','is buying'], answer:'bought' },
+  { sentence:'He ___ (wait) for the bus when I saw him.', options:['waited','was waiting','waits','is waiting'], answer:'was waiting' },
+  { sentence:'Suddenly, someone ___ (knock) on the door.', options:['knocked','was knocking','knocks','is knocking'], answer:'knocked' },
+  { sentence:'I ___ (lose) my keys yesterday.', options:['lost','was losing','lose','am losing'], answer:'lost' },
+  { sentence:'It ___ (rain) when we left the house.', options:['rained','was raining','rains','is raining'], answer:'was raining' },
+  { sentence:'He ___ (write) a letter to his friend last night.', options:['wrote','was writing','writes','is writing'], answer:'wrote' }
+];
+
+/* ============================================================
+   STORY BUILDER — Section 6
+   ============================================================ */
+const PARAGRAPH_TASKS = [
+  {
+    title:'Story 1 — A phone call',
+    prompt:'Put the sentences in the correct order to tell the story logically.',
+    sentences:[
+      'I was cooking dinner when the phone rang.',
+      'I answered the phone and talked to my friend.',
+      'After the call, I finished cooking and ate dinner.'
+    ]
+  },
+  {
+    title:'Story 2 — A rainy day',
+    prompt:'Put the sentences in the correct order to build a coherent past narrative.',
+    sentences:[
+      'It was raining heavily when we left the house.',
+      'We ran to the car and drove to the supermarket.',
+      'By the time we arrived, the rain had stopped.'
+    ]
+  },
+  {
+    title:'Story 3 — A surprise',
+    prompt:'Put the sentences in the correct order to tell the story logically.',
+    sentences:[
+      'The children were playing in the garden.',
+      'Suddenly, a ball hit the window and broke it.',
+      'Their mother came out and asked what had happened.'
+    ]
+  }
+];
+
+/* ============================================================
+   WRITING TASKS — Section 7
+   ============================================================ */
+const COMP_TASKS = [
+  {
+    prompt:'Write a short narrative paragraph about a time when something interrupted an action you were doing.',
+    instructions:[
+      'Write 60–100 words.',
+      'Use at least one past progressive sentence (was/were + verb-ing).',
+      'Use at least one simple past sentence for the interrupting action.',
+      'Use time connectors: while, when, suddenly.',
+      'Include a clear beginning, middle and end.'
+    ],
+    model:'I was walking home from school yesterday when I saw an old friend. We were both surprised and started talking. While we were chatting, a bus arrived and my friend had to leave. Suddenly, I remembered I had an appointment. I said goodbye and ran to the bus stop. Fortunately, I arrived on time.'
+  },
+  {
+    prompt:'Write a short story about a memorable day. Use both simple past and past progressive to describe what happened.',
+    instructions:[
+      'Write 60–100 words.',
+      'Use at least two past progressive sentences.',
+      'Use at least two simple past sentences.',
+      'Use connectors: while, when, suddenly, meanwhile.',
+      'Make the story easy to follow.'
+    ],
+    model:'Last summer, I was visiting my grandparents in the countryside. One afternoon, while I was reading in the garden, I heard a strange noise. Suddenly, a small dog ran out of the bushes. It was chasing a butterfly. My grandfather was watching from the window and laughed. We spent the rest of the afternoon playing with the dog.'
+  }
+];
+
+/* ============================================================
+   STATE
+   ============================================================ */
+let currentPhase = 1;
+let wordIndex = 0, wordStep = 1, wordCorrect = 0, wordWrong = 0;
+let matchSelected = null, matchMatched = 0, matchScore = 0;
+let tcIndex = 0, tcCorrect = 0, tcWrong = 0, tcAnswered = false;
+let lcIndex = 0, lcCorrect = 0, lcWrong = 0, lcAnswered = false;
+let fbIndex = 0, fbCorrect = 0, fbWrong = 0, fbAnswered = false;
+let paraTaskIndex = 0, paraPlaced = 0, paraMistakes = 0, paraScore = 0, paraDone = false;
+let compTaskIndex = 0, compChecks = 0;
+let spRecognition = null;
+
+/* ============================================================
+   SPEECH SYNTHESIS
+   ============================================================ */
+function speak(text) {
+  if (!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US';
+  u.rate = 0.88;
+  u.pitch = 1;
+  window.speechSynthesis.speak(u);
+}
+
+/* ============================================================
+   SPEECH RECOGNITION
+   ============================================================ */
+function initRecognition() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return null;
+  const rec = new SR();
+  rec.lang = 'en-US';
+  rec.interimResults = false;
+  rec.maxAlternatives = 1;
+  return rec;
+}
+function normalize(str) {
+  return str.toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
+}
+function similarity(a, b) {
+  const wa = normalize(a).split(' ').filter(Boolean);
+  const wb = normalize(b).split(' ').filter(Boolean);
+  if (wa.length === 0) return 0;
+  let matches = 0;
+  const used = new Set();
+  wa.forEach(w => {
+    for (let i = 0; i < wb.length; i++) {
+      if (!used.has(i) && wb[i] === w) { matches++; used.add(i); break; }
+    }
+  });
+  return matches / Math.max(wa.length, wb.length);
+}
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+function switchPhase(n) {
+  currentPhase = n;
+  document.querySelectorAll('.phase').forEach(p => p.classList.remove('active'));
+  document.getElementById('phase' + n).classList.add('active');
+  document.querySelectorAll('.phase-btn').forEach(b => b.classList.toggle('active', +b.dataset.phase === n));
+  updateTopProgress();
+  if (n === 1) renderWordDots();
+  if (n === 2) renderMatch();
+  if (n === 3) renderTenseChoice();
+  if (n === 4) renderListenChoose();
+  if (n === 5) renderFillBlank();
+  if (n === 6) renderParagraph();
+  if (n === 7) renderComposition();
+  if (n === 8) renderFinal();
+}
+function updateTopProgress() {
+  const pct = Math.round(((currentPhase - 1) / 8) * 100);
+  document.getElementById('topProgress').style.width = pct + '%';
+}
+document.getElementById('phaseNav').addEventListener('click', e => {
+  const btn = e.target.closest('.phase-btn');
+  if (btn) switchPhase(+btn.dataset.phase);
+});
+
+/* ============================================================
+   PHASE 1 — CORE WORDS
+   ============================================================ */
+function renderWordDots() {
+  const container = document.getElementById('wordDots');
+  container.innerHTML = '';
+  CORE_WORDS.forEach((w, i) => {
+    const d = document.createElement('div');
+    d.className = 'word-dot' + (i === wordIndex ? ' active' : '');
+    d.textContent = i + 1;
+    d.addEventListener('click', () => { wordIndex = i; wordStep = 1; renderWordStep(); renderWordDots(); });
+    container.appendChild(d);
+  });
+  renderWordStep();
+}
+function renderWordStep() {
+  const w = CORE_WORDS[wordIndex];
+  document.getElementById('tag1').classList.toggle('on', wordStep === 1);
+  document.getElementById('tag2').classList.toggle('on', wordStep === 2);
+  document.getElementById('tag3').classList.toggle('on', wordStep === 3);
+  document.getElementById('stepImage').innerHTML = `<div style="font-size:110px;line-height:1;">${ICONS[w.icon] || '📘'}</div>`;
+  let text = '', hint = '';
+  if (wordStep === 1) { text = w.word; hint = 'STEP 1 — LEARN THE WORD'; }
+  else if (wordStep === 2) { text = w.structure; hint = 'STEP 2 — STRUCTURE'; }
+  else { text = w.sentence; hint = 'STEP 3 — SENTENCE'; }
+  document.getElementById('stepHint').textContent = hint;
+  document.getElementById('stepText').textContent = text;
+  document.getElementById('prevStepBtn').disabled = (wordIndex === 0 && wordStep === 1);
+  document.getElementById('nextStepBtn').disabled = (wordIndex === CORE_WORDS.length - 1 && wordStep === 3);
+  document.getElementById('stepTranscript').textContent = '\u00A0';
+  document.getElementById('stepFeedback').textContent = '\u00A0';
+  document.getElementById('stepFeedback').className = 'sp-feedback';
+  document.getElementById('wordCorrect').textContent = wordCorrect;
+  document.getElementById('wordWrong').textContent = wordWrong;
+}
+document.getElementById('prevStepBtn').addEventListener('click', () => {
+  if (wordStep > 1) wordStep--;
+  else if (wordIndex > 0) { wordIndex--; wordStep = 3; }
+  renderWordStep(); renderWordDots();
+});
+document.getElementById('nextStepBtn').addEventListener('click', () => {
+  if (wordStep < 3) wordStep++;
+  else if (wordIndex < CORE_WORDS.length - 1) { wordIndex++; wordStep = 1; }
+  renderWordStep(); renderWordDots();
+});
+document.getElementById('stepSpeakBtn').addEventListener('click', () => {
+  const w = CORE_WORDS[wordIndex];
+  const txt = wordStep === 1 ? w.word : wordStep === 2 ? w.structure : w.sentence;
+  speak(txt);
+});
+document.getElementById('stepMicBtn').addEventListener('click', () => {
+  const w = CORE_WORDS[wordIndex];
+  const target = wordStep === 1 ? w.word : wordStep === 2 ? w.structure : w.sentence;
+  if (!spRecognition) spRecognition = initRecognition();
+  if (!spRecognition) {
+    document.getElementById('stepFeedback').textContent = 'Speech recognition is not supported in this browser.';
+    document.getElementById('stepFeedback').className = 'sp-feedback bad';
+    return;
+  }
+  const btn = document.getElementById('stepMicBtn');
+  btn.classList.add('listening');
+  document.getElementById('stepFeedback').textContent = 'Listening...';
+  document.getElementById('stepFeedback').className = 'sp-feedback';
+  spRecognition.onresult = (e) => {
+    const said = e.results[0][0].transcript;
+    document.getElementById('stepTranscript').textContent = 'You said: "' + said + '"';
+    const sim = similarity(said, target);
+    if (sim >= 0.6) {
+      document.getElementById('stepFeedback').textContent = '✅ Correct! (' + Math.round(sim * 100) + '%)';
+      document.getElementById('stepFeedback').className = 'sp-feedback ok';
+      wordCorrect++;
+    } else {
+      document.getElementById('stepFeedback').textContent = '❌ Try again. Expected: ' + target;
+      document.getElementById('stepFeedback').className = 'sp-feedback bad';
+      wordWrong++;
+    }
+    document.getElementById('wordCorrect').textContent = wordCorrect;
+    document.getElementById('wordWrong').textContent = wordWrong;
+    btn.classList.remove('listening');
+  };
+  spRecognition.onerror = () => { btn.classList.remove('listening'); };
+  spRecognition.onend = () => { btn.classList.remove('listening'); };
+  spRecognition.start();
+});
+
+/* ============================================================
+   PHASE 2 — MATCH
+   ============================================================ */
+function renderMatch() {
+  const area = document.getElementById('matchArea');
+  matchSelected = null;
+  matchMatched = 0;
+  matchScore = 0;
+  const words = MATCH_PAIRS.map((p, i) => ({ text: p.word, idx: i, type: 'word' }));
+  const defs = MATCH_PAIRS.map((p, i) => ({ text: p.definition, idx: i, type: 'def' }));
+  shuffle(words); shuffle(defs);
+  area.innerHTML = '<div class="match-grid" id="matchGrid"></div><div class="match-pair-status" id="matchStatus"></div>';
+  const grid = document.getElementById('matchGrid');
+  words.forEach(w => {
+    const d = document.createElement('div');
+    d.className = 'match-item';
+    d.dataset.idx = w.idx;
+    d.dataset.type = 'word';
+    d.innerHTML = '<span style="margin-right:6px">📌</span>' + w.text;
+    d.addEventListener('click', () => onMatchClick(d));
+    grid.appendChild(d);
+  });
+  defs.forEach(x => {
+    const d = document.createElement('div');
+    d.className = 'match-item def-item';
+    d.dataset.idx = x.idx;
+    d.dataset.type = 'def';
+    d.textContent = x.text;
+    d.addEventListener('click', () => onMatchClick(d));
+    grid.appendChild(d);
+  });
+  updateMatchProgress();
+}
+function onMatchClick(el) {
+  if (el.classList.contains('matched')) return;
+  if (matchSelected === el) { el.classList.remove('selected'); matchSelected = null; return; }
+  if (!matchSelected) { matchSelected = el; el.classList.add('selected'); return; }
+  const a = matchSelected, b = el;
+  if (a.dataset.type === b.dataset.type) {
+    a.classList.remove('selected');
+    matchSelected = b;
+    b.classList.add('selected');
+    return;
+  }
+  if (a.dataset.idx === b.dataset.idx) {
+    a.classList.remove('selected');
+    a.classList.add('matched');
+    b.classList.add('matched');
+    matchMatched++;
+    matchScore++;
+    matchSelected = null;
+    const st = document.getElementById('matchStatus');
+    st.textContent = '✅ Correct match! (' + matchMatched + '/' + MATCH_PAIRS.length + ')';
+    st.style.color = 'var(--green-ok)';
+    updateMatchProgress();
+    if (matchMatched === MATCH_PAIRS.length) {
+      st.textContent = '🎉 All matched! Score: ' + matchScore + '/' + MATCH_PAIRS.length;
+    }
+  } else {
+    a.classList.add('wrong-match');
+    b.classList.add('wrong-match');
+    setTimeout(() => {
+      a.classList.remove('wrong-match', 'selected');
+      b.classList.remove('wrong-match');
+    }, 500);
+    matchSelected = null;
+    const st = document.getElementById('matchStatus');
+    st.textContent = '❌ Not a match. Try again.';
+    st.style.color = 'var(--red-bad)';
+  }
+}
+function updateMatchProgress() {
+  document.getElementById('matchProgress').style.width = (matchMatched / MATCH_PAIRS.length * 100) + '%';
+}
+
+/* ============================================================
+   PHASE 3 — TENSE CHOICE
+   ============================================================ */
+function renderTenseChoice() {
+  tcIndex = 0; tcCorrect = 0; tcWrong = 0; tcAnswered = false;
+  renderTCCard();
+}
+function renderTCCard() {
+  const area = document.getElementById('tcArea');
+  document.getElementById('tcProgress').style.width = (tcIndex / TENSE_CHOICE.length * 100) + '%';
+  if (tcIndex >= TENSE_CHOICE.length) {
+    const pct = Math.round(tcCorrect / TENSE_CHOICE.length * 100);
+    area.innerHTML = `<div class="fb-card summary-card ${pct >= 80 ? 'pass' : 'fail'}">
+      <h3>${pct >= 80 ? '🎉 Section Complete!' : '📚 Keep Practicing!'}</h3>
+      <div class="score-big">${pct}%</div>
+      <div class="score-sub">${tcCorrect} correct out of ${TENSE_CHOICE.length}</div>
+      <button class="nav-btn" onclick="renderTenseChoice()">Restart Section</button>
+    </div>`;
+    return;
+  }
+  const item = TENSE_CHOICE[tcIndex];
+  area.innerHTML = `<div class="fb-card">
+    <div class="fb-top"><div class="fb-num">Question ${tcIndex + 1} of ${TENSE_CHOICE.length}</div><div class="fb-score">✅ ${tcCorrect} | ❌ ${tcWrong}</div></div>
+    <div class="casual-box"><span class="cb-tag">Choose the correct verb form</span>${item.sentence}</div>
+    <div class="fb-choices" id="tcChoices"></div>
+    <div class="fb-feedback" id="tcFeedback"></div>
+  </div>`;
+  const wrap = document.getElementById('tcChoices');
+  shuffle([...item.options]).forEach(opt => {
+    const d = document.createElement('div');
+    d.className = 'fb-choice';
+    d.textContent = opt;
+    d.addEventListener('click', () => {
+      if (tcAnswered) return;
+      tcAnswered = true;
+      if (opt === item.answer) {
+        d.classList.add('correct');
+        tcCorrect++;
+        document.getElementById('tcFeedback').textContent = '✅ Correct! ' + item.explanation;
+        document.getElementById('tcFeedback').className = 'fb-feedback ok';
+      } else {
+        d.classList.add('wrong');
+        tcWrong++;
+        document.querySelectorAll('#tcChoices .fb-choice').forEach(c => {
+          if (c.textContent === item.answer) c.classList.add('correct');
+        });
+        document.getElementById('tcFeedback').textContent = '❌ Wrong. ' + item.explanation;
+        document.getElementById('tcFeedback').className = 'fb-feedback bad';
+      }
+      setTimeout(() => { tcIndex++; tcAnswered = false; renderTCCard(); }, 2200);
+    });
+    wrap.appendChild(d);
+  });
+}
+
+/* ============================================================
+   PHASE 4 — LISTEN & CHOOSE
+   ============================================================ */
+function renderListenChoose() {
+  lcIndex = 0; lcCorrect = 0; lcWrong = 0; lcAnswered = false;
+  renderLCRound();
+}
+function renderLCRound() {
+  const panel = document.getElementById('listenChoosePanel');
+  if (lcIndex >= LISTEN_CHOOSE.length) {
+    const pct = Math.round(lcCorrect / LISTEN_CHOOSE.length * 100);
+    panel.innerHTML = `<div class="lc-complete ${pct >= 80 ? 'pass' : 'fail'}">
+      <h3>${pct >= 80 ? '🎉 Section Complete!' : '📚 Keep Practicing!'}</h3>
+      <div class="score-big">${pct}%</div>
+      <div class="score-sub">${lcCorrect} correct out of ${LISTEN_CHOOSE.length}</div>
+      <button class="nav-btn" onclick="renderListenChoose()">Restart Section</button>
+    </div>`;
+    return;
+  }
+  const r = LISTEN_CHOOSE[lcIndex];
+  panel.innerHTML = `<div class="lc-header">
+    <div class="lc-round">Round ${lcIndex + 1} of ${LISTEN_CHOOSE.length}</div>
+    <div class="lc-score-box"><span class="good">✅ ${lcCorrect}</span><span class="bad">❌ ${lcWrong}</span></div>
+  </div>
+  <div class="lc-instruction">Listen and choose the matching sentence</div>
+  <button class="big-speak pulsing" id="lcSpeakBtn">🔊</button>
+  <div class="listen-options" id="lcOptions"></div>
+  <div class="lc-feedback" id="lcFeedback"></div>`;
+  document.getElementById('lcSpeakBtn').addEventListener('click', () => speak(r.audio));
+  const optsWrap = document.getElementById('lcOptions');
+  const letters = ['A','B','C','D'];
+  shuffle([...r.options]).forEach((opt, i) => {
+    const d = document.createElement('div');
+    d.className = 'listen-opt';
+    d.dataset.opt = opt;
+    d.innerHTML = '<span class="lo-letter">' + letters[i] + '</span>' + opt;
+    d.addEventListener('click', () => {
+      if (lcAnswered) return;
+      lcAnswered = true;
+      if (opt === r.correct) {
+        d.classList.add('correct');
+        lcCorrect++;
+        document.getElementById('lcFeedback').textContent = '✅ Correct!';
+        document.getElementById('lcFeedback').className = 'lc-feedback ok';
+      } else {
+        d.classList.add('wrong');
+        lcWrong++;
+        document.querySelectorAll('#lcOptions .listen-opt').forEach(o => {
+          if (o.dataset.opt === r.correct) o.classList.add('correct');
+        });
+        document.getElementById('lcFeedback').textContent = '❌ Wrong! The correct sentence is highlighted.';
+        document.getElementById('lcFeedback').className = 'lc-feedback bad';
+      }
+      setTimeout(() => { lcIndex++; lcAnswered = false; renderLCRound(); }, 1800);
+    });
+    optsWrap.appendChild(d);
+  });
+  setTimeout(() => speak(r.audio), 500);
+}
+
+/* ============================================================
+   PHASE 5 — FILL THE BLANK
+   ============================================================ */
+function renderFillBlank() {
+  fbIndex = 0; fbCorrect = 0; fbWrong = 0; fbAnswered = false;
+  renderFBCard();
+}
+function renderFBCard() {
+  const area = document.getElementById('fbArea');
+  document.getElementById('fbProgress').style.width = (fbIndex / FILL_BLANK.length * 100) + '%';
+  if (fbIndex >= FILL_BLANK.length) {
+    const pct = Math.round(fbCorrect / FILL_BLANK.length * 100);
+    area.innerHTML = `<div class="fb-card summary-card ${pct >= 80 ? 'pass' : 'fail'}">
+      <h3>${pct >= 80 ? '🎉 Section Complete!' : '📚 Keep Practicing!'}</h3>
+      <div class="score-big">${pct}%</div>
+      <div class="score-sub">${fbCorrect} correct out of ${FILL_BLANK.length}</div>
+      <button class="nav-btn" onclick="renderFillBlank()">Restart Section</button>
+    </div>`;
+    return;
+  }
+  const f = FILL_BLANK[fbIndex];
+  area.innerHTML = `<div class="fb-card">
+    <div class="fb-top"><div class="fb-num">Question ${fbIndex + 1} of ${FILL_BLANK.length}</div><div class="fb-score">✅ ${fbCorrect} | ❌ ${fbWrong}</div></div>
+    <div class="casual-box"><span class="cb-tag">Choose the correct verb form</span>${f.sentence}</div>
+    <div class="fb-choices" id="fbChoices"></div>
+    <div class="fb-feedback" id="fbFeedback"></div>
+  </div>`;
+  const wrap = document.getElementById('fbChoices');
+  shuffle([...f.options]).forEach(opt => {
+    const d = document.createElement('div');
+    d.className = 'fb-choice';
+    d.textContent = opt;
+    d.addEventListener('click', () => {
+      if (fbAnswered) return;
+      fbAnswered = true;
+      if (opt === f.answer) {
+        d.classList.add('correct');
+        fbCorrect++;
+        document.getElementById('fbFeedback').textContent = '✅ Correct!';
+        document.getElementById('fbFeedback').className = 'fb-feedback ok';
+      } else {
+        d.classList.add('wrong');
+        fbWrong++;
+        document.querySelectorAll('#fbChoices .fb-choice').forEach(c => {
+          if (c.textContent === f.answer) c.classList.add('correct');
+        });
+        document.getElementById('fbFeedback').textContent = '❌ Wrong! The correct form is highlighted.';
+        document.getElementById('fbFeedback').className = 'fb-feedback bad';
+      }
+      setTimeout(() => { fbIndex++; fbAnswered = false; renderFBCard(); }, 1400);
+    });
+    wrap.appendChild(d);
+  });
+}
+
+/* ============================================================
+   PHASE 6 — STORY BUILDER
+   ============================================================ */
+function renderParagraph() {
+  paraTaskIndex = 0;
+  paraScore = 0;
+  renderParaTask();
+}
+function renderParaTask() {
+  const area = document.getElementById('paraArea');
+  if (paraTaskIndex >= PARAGRAPH_TASKS.length) {
+    const pct = Math.round(paraScore / PARAGRAPH_TASKS.length * 100);
+    area.innerHTML = `<div class="fb-card summary-card ${pct >= 67 ? 'pass' : 'fail'}">
+      <h3>${pct >= 67 ? '🎉 Section Complete!' : '📚 Keep Practicing!'}</h3>
+      <div class="score-big">${pct}%</div>
+      <div class="score-sub">${paraScore} of ${PARAGRAPH_TASKS.length} stories built with no mistakes</div>
+      <button class="nav-btn" onclick="renderParagraph()">Restart Section</button>
+    </div>`;
+    return;
+  }
+  const task = PARAGRAPH_TASKS[paraTaskIndex];
+  paraPlaced = 0;
+  paraMistakes = 0;
+  paraDone = false;
+
+  let html = `<div class="fb-card">
+    <div class="fb-top"><div class="fb-num">Task ${paraTaskIndex + 1} of ${PARAGRAPH_TASKS.length}</div><div class="fb-score">Perfect tasks: ${paraScore}</div></div>
+    <div class="order-prompt"><span class="op-tag">${task.title}</span>${task.prompt}</div>
+    <div class="order-slots" id="orderSlots">`;
+  task.sentences.forEach((s, i) => {
+    html += `<div class="order-slot" id="slot${i}"><span class="slot-num">${i + 1}</span><span class="slot-text">Drop sentence ${i + 1} here…</span></div>`;
+  });
+  html += `</div><div class="order-pool" id="orderPool"></div>
+    <div class="order-status" id="orderStatus">Click the sentences below in the correct order.</div>
+    <div style="text-align:center;margin-top:18px"><button class="nav-btn" id="orderNextBtn" style="display:none">Next Task →</button></div>
+  </div>`;
+  area.innerHTML = html;
+
+  const pool = document.getElementById('orderPool');
+  const chips = task.sentences.map((s, i) => ({ text: s, idx: i }));
+  shuffle(chips).forEach(chip => {
+    const b = document.createElement('div');
+    b.className = 'order-chip';
+    b.dataset.idx = chip.idx;
+    b.textContent = chip.text;
+    b.addEventListener('click', () => onOrderClick(b, task));
+    pool.appendChild(b);
+  });
+
+  document.getElementById('orderNextBtn').addEventListener('click', () => {
+    paraTaskIndex++;
+    renderParaTask();
+  });
+}
+function onOrderClick(chip, task) {
+  if (paraDone) return;
+  const idx = +chip.dataset.idx;
+  if (idx === paraPlaced) {
+    const slot = document.getElementById('slot' + idx);
+    slot.classList.add('filled');
+    slot.querySelector('.slot-text').textContent = chip.text;
+    chip.classList.add('used');
+    paraPlaced++;
+    const st = document.getElementById('orderStatus');
+    st.style.color = 'var(--green-ok)';
+    st.textContent = '✅ Correct! (' + paraPlaced + '/' + task.sentences.length + ')';
+    if (paraPlaced === task.sentences.length) {
+      paraDone = true;
+      if (paraMistakes === 0) {
+        paraScore++;
+        st.textContent = '🎉 Perfect story — no mistakes!';
+      } else {
+        st.textContent = '✅ Story complete, but with ' + paraMistakes + ' wrong attempt(s).';
+      }
+      const btn = document.getElementById('orderNextBtn');
+      btn.style.display = 'inline-block';
+      btn.textContent = (paraTaskIndex < PARAGRAPH_TASKS.length - 1) ? 'Next Task →' : 'See Results →';
+    }
+  } else {
+    paraMistakes++;
+    chip.classList.add('wrong');
+    setTimeout(() => chip.classList.remove('wrong'), 400);
+    const st = document.getElementById('orderStatus');
+    st.style.color = 'var(--red-bad)';
+    st.textContent = '❌ Not the next sentence. Look for the logical order of events.';
+  }
+}
+
+/* ============================================================
+   PHASE 7 — WRITING TASK
+   ============================================================ */
+function renderComposition() {
+  const area = document.getElementById('compArea');
+  const t = COMP_TASKS[compTaskIndex];
+  area.innerHTML = `<div class="comp-panel">
+    <div class="comp-prompt"><span class="p-tag">Writing Task ${compTaskIndex + 1}</span>${t.prompt}</div>
+    <ul class="comp-tasklist">${t.instructions.map(i => `<li>${i}</li>`).join('')}</ul>
+    <textarea class="comp-textarea" id="compText" placeholder="Write your story here…"></textarea>
+    <div class="comp-meta"><span id="compWordCount">0 words</span><span>Target: 60–100 words</span></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+      <button class="nav-btn" id="compCheckBtn">Check my story</button>
+      <button class="nav-btn ghost" id="compModelBtn">Show model answer</button>
+      <button class="nav-btn ghost" id="compSwitchBtn">Switch prompt</button>
+    </div>
+    <div class="comp-checks" id="compChecks"></div>
+    <div class="model-answer" id="compModel"><span class="ma-tag">Model Answer</span>${t.model}</div>
+  </div>`;
+
+  const ta = document.getElementById('compText');
+  const wcEl = document.getElementById('compWordCount');
+  ta.addEventListener('input', () => {
+    const n = ta.value.trim() ? ta.value.trim().split(/\s+/).filter(Boolean).length : 0;
+    wcEl.textContent = n + ' word' + (n === 1 ? '' : 's');
+    wcEl.className = (n >= 60 && n <= 110) ? 'wc-ok' : (n > 0 ? 'wc-bad' : '');
+  });
+
+  document.getElementById('compCheckBtn').addEventListener('click', checkComposition);
+  document.getElementById('compModelBtn').addEventListener('click', () => {
+    document.getElementById('compModel').classList.toggle('show');
+  });
+  document.getElementById('compSwitchBtn').addEventListener('click', () => {
+    compTaskIndex = (compTaskIndex + 1) % COMP_TASKS.length;
+    renderComposition();
+  });
+}
+function checkComposition() {
+  const txt = document.getElementById('compText').value.trim();
+  const low = txt.toLowerCase();
+  const wc = txt ? txt.split(/\s+/).filter(Boolean).length : 0;
+
+  const hasPastProg = /(was|were)\s+\w+ing\b/.test(low);
+  const hasSimplePast = /\b\w+ed\b|\b(was|were)\b/.test(low) && !/(was|were)\s+\w+ing\b/.test(low); // rough
+  // Better: check for common simple past irregulars or -ed verbs
+  const simplePastIrregular = /\b(went|saw|ate|bought|took|wrote|ran|swam|sang|drank|gave|knew|lost|had|made|said|told|felt|left|arrived|knocked|cooked|visited|watched|played|studied|talked|finished)\b/;
+  const hasSimplePast2 = simplePastIrregular.test(low) || /\b\w+ed\b/.test(low);
+  const hasConnectors = /(while|when|suddenly|meanwhile|at \d+|yesterday|last night|last week)/.test(low);
+
+  const checks = [
+    { label: 'Length: at least 50 words (' + wc + ' written)', ok: wc >= 50 },
+    { label: 'Uses past progressive (was/were + verb-ing)', ok: hasPastProg },
+    { label: 'Uses simple past (verb-ed or irregular)', ok: hasSimplePast2 },
+    { label: 'Uses time connectors (while, when, suddenly, etc.)', ok: hasConnectors }
+  ];
+
+  compChecks = checks.filter(c => c.ok).length;
+
+  const wrap = document.getElementById('compChecks');
+  wrap.innerHTML = checks.map(c =>
+    `<div class="check-item ${c.ok ? 'ok' : 'no'}"><span class="ci-icon">${c.ok ? '✔' : '✘'}</span><span>${c.label}</span></div>`
+  ).join('') +
+  `<div class="check-item ${compChecks === checks.length ? 'ok' : 'no'}" style="justify-content:center;font-weight:800;">
+     Score: ${compChecks} / ${checks.length} criteria met
+   </div>`;
+}
+
+/* ============================================================
+   PHASE 8 — FINAL
+   ============================================================ */
+function renderFinal() {
+  const areas = [
+    { name: 'Core Words', correct: Math.min(wordCorrect, CORE_WORDS.length), total: CORE_WORDS.length },
+    { name: 'Match', correct: matchScore, total: MATCH_PAIRS.length },
+    { name: 'Tense Choice', correct: tcCorrect, total: TENSE_CHOICE.length },
+    { name: 'Listen & Choose', correct: lcCorrect, total: LISTEN_CHOOSE.length },
+    { name: 'Fill Blank', correct: fbCorrect, total: FILL_BLANK.length },
+    { name: 'Story Builder', correct: paraScore, total: PARAGRAPH_TASKS.length },
+    { name: 'Writing Task', correct: compChecks, total: 4 }
+  ];
+  const totalCorrect = areas.reduce((s, a) => s + a.correct, 0);
+  const totalPossible = areas.reduce((s, a) => s + a.total, 0);
+  const pct = Math.round(totalCorrect / totalPossible * 100);
+  const pass = pct >= 80;
+
+  let html = `<div class="final-card">
+    <h3>${pass ? '🎉 Congratulations!' : '📚 Keep Practicing'}</h3>
+    <div class="final-score-big">${pct}%</div>
+    <div class="final-score-sub">${totalCorrect} correct out of ${totalPossible} total</div>
+    <div class="final-breakdown">`;
+  areas.forEach(a => {
+    const p = a.total ? Math.round(a.correct / a.total * 100) : 0;
+    html += `<div class="fb-row"><div class="fb-label">${a.name}</div><div class="fb-bar-outer"><div class="fb-bar-inner" style="width:${p}%"></div></div><div class="fb-val">${p}%</div></div>`;
+  });
+  html += `</div>
+    <div class="final-message ${pass ? 'pass' : 'fail'}">
+      ${pass
+        ? '✅ You passed the Simple Past vs Past Progressive unit. Remember: use past progressive for background actions and simple past for completed actions and interruptions.'
+        : '❌ You need 80% to pass. Review Sections 3, 4 and 5, then write another story in Section 7.'}
+    </div>
+    <button class="restart-btn" onclick="restartAll()">Restart Everything</button>
+  </div>`;
+  document.getElementById('finalArea').innerHTML = html;
+}
+
+function restartAll() {
+  wordIndex = 0; wordStep = 1; wordCorrect = 0; wordWrong = 0;
+  matchScore = 0; matchMatched = 0;
+  tcIndex = 0; tcCorrect = 0; tcWrong = 0; tcAnswered = false;
+  lcIndex = 0; lcCorrect = 0; lcWrong = 0; lcAnswered = false;
+  fbIndex = 0; fbCorrect = 0; fbWrong = 0; fbAnswered = false;
+  paraTaskIndex = 0; paraScore = 0;
+  compTaskIndex = 0; compChecks = 0;
+  switchPhase(1);
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+window.addEventListener('load', () => {
+  switchPhase(1);
+  updateTopProgress();
+});
+</script>
+</body>
+</html>
